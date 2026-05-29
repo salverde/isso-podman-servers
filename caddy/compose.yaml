@@ -1,0 +1,38 @@
+# podman run  --name caddy -d \
+#   --network caddynet \
+#   -p 80:80 \
+#   -p 443:443 \
+#   --security-opt label=disable \
+#   -v ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro,Z \
+#   -v ./caddy/data:/data:Z \
+#   -v ./caddy/config:/config:Z \
+#   -v $XDG_RUNTIME_DIR/podman/podman.sock:/var/run/docker.sock \
+#   -e CADDY_INGRESS_NETWORKS=caddynet \
+#   -e CADDY_DOCKER_NO_SCOPE=true \
+#   -l "caddy=isso.local" \
+#   -l "caddy.reverse_proxy={{upstreams 8080}}" \
+# lucaslorentz/caddy-docker-proxy:ci-alpine
+#
+
+services:
+  caddy:
+    image: lucaslorentz/caddy-docker-proxy:ci-alpine
+    ports:
+      - 80:80
+      - 443:443/tcp
+      - 443:443/udp
+    environment:
+      - CADDY_INGRESS_NETWORKS=caddy
+    networks:
+      - caddy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - caddy_data:/data
+    restart: unless-stopped
+
+networks:
+  caddy:
+    external: true
+
+volumes:
+  caddy_data: {}

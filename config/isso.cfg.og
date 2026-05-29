@@ -1,0 +1,19 @@
+# Isso example configuration file
+# vim: set filetype=dosini
+
+[general]
+
+# Change dbpath to /db/comments.db if running in docker!
+dbpath = /db/comments.db
+host =
+    http://localhost:8080/
+# public-endpoint =
+
+[admin]
+enabled = true
+
+# admin access passwd
+password = bangbanggottagetdownfoemythang
+
+[moderation]
+enabled = true
