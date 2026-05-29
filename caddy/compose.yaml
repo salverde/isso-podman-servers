@@ -22,16 +22,23 @@ services:
       - 443:443/tcp
       - 443:443/udp
     environment:
-      - CADDY_INGRESS_NETWORKS=caddy
+      - CADDY_INGRESS_NETWORKS=caddynet
+      - CADDY_DOCKER_NO_SCOPE=true
     networks:
-      - caddy
+      - caddynet
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - caddy_data:/data
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - ./data:/data:Z
+      - ./config:/config:Z
+      - $XDG_RUNTIME_DIR/podman/podman.sock:/var/run/docker.sock
+    labels:
+      caddy: isso.local
+      caddy.reverse_proxy: "{{upstreams 8080}}"
     restart: unless-stopped
-
+    security_opt:
+      - label:disable
 networks:
-  caddy:
+  caddynet:
     external: true
 
 volumes:
