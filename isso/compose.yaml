@@ -1,0 +1,20 @@
+# podman run -d --name isso-comments \
+#     -p 127.0.0.1:8080:8080 \
+#     -v ./config:/config:Z \
+#     -v ./db:/db:Z \
+#    --network caddynet \
+#     ghcr.io/isso-comments/isso:0.14.0
+#
+services:
+  isso-comments:
+    image: ghcr.io/isso-comments/isso:0.14.0
+    ports:
+      - 8080:8080
+    networks:
+      - caddynet
+    volumes:
+      - ../db/:/db:Z
+      - ../config:/config:Z
+networks:
+  caddynet:
+    external: true
